@@ -10,6 +10,8 @@ Kotlin compiler plugin, which miscompiles instrumented composable calls. A compo
 force-injected** with `Modifier.datadog()`, making it non-null. The elvis no longer falls back, the real sizing
 modifier is dropped, and the element collapses to zero size on the first composition frame. `DISABLE` is clean.
 
+This reproduces **100% on a physical device**, not only in Paparazzi. See [Run on a device](#run-on-a-device-or-emulator).
+
 This is the same class of failure that broke 63 Paparazzi goldens in the source app (estimate/invoice line
 items, line-item detail, pricebook cart, calendar bottom sheet). The collapsed control here is the direct
 analogue of that app's `BottomSheetActionRowWithRadioButton`, whose icon uses `iconModifier ?: Modifier.sizeIn(...)`.
@@ -57,9 +59,10 @@ The project is a runnable app, so the same corruption is visible at runtime (not
 The corruption is on the first composition frame and there is no state change to trigger a recomposition, so
 the squares stay collapsed at runtime. (Remember to `clean` between mode switches — see Notes.)
 
-Confirmed on a physical device (not only Paparazzi): [docs/device-disable.png](docs/device-disable.png) shows
-the 40dp red squares, [docs/device-auto.png](docs/device-auto.png) shows them collapsed. This is a real runtime
-defect, not a LayoutLib/Paparazzi artifact.
+**This reproduces 100% on a real device**, not only in Paparazzi. Installed on a physical device, the AUTO build
+renders the squares collapsed on every launch: [docs/device-disable.png](docs/device-disable.png) shows the
+40dp red squares (clean), [docs/device-auto.png](docs/device-auto.png) shows them gone (instrumented). It is a
+real runtime defect, not a LayoutLib/Paparazzi artifact, and it persists because nothing triggers a recomposition.
 
 ## What triggers it
 
