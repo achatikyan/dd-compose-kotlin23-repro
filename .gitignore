@@ -1,0 +1,11 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+captures/
+.kotlin/
+
+# Gradle auto-generated daemon JVM criteria
+gradle/gradle-daemon-jvm.properties
