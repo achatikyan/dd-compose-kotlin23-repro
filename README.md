@@ -12,8 +12,7 @@ modifier is dropped, and the element collapses to zero size on the first composi
 
 This reproduces **100% on a physical device**, not only in Paparazzi. See [Run on a device](#run-on-a-device-or-emulator).
 
-This is the same class of failure that broke 63 Paparazzi goldens in the source app (estimate/invoice line
-items, line-item detail, pricebook cart, calendar bottom sheet). The collapsed control here is the direct
+This is the same class of failure that broke 63 Paparazzi goldens in the source app. The collapsed control here is the direct
 analogue of that app's `BottomSheetActionRowWithRadioButton`, whose icon uses `iconModifier ?: Modifier.sizeIn(...)`.
 
 ## Versions (mirror the affected app)
